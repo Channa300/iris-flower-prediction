@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Iris Flower Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Iris Flower Prediction</h1>
+
+        <p>Enter the flower measurements in centimeters.</p>
+
+        <form action="/predict" method="POST">
+
+            <label>Sepal Length (cm)</label>
+            <input type="number"
+                   name="sepal_length"
+                   step="any"
+                   min="0.01"
+                   required>
+
+            <label>Sepal Width (cm)</label>
+            <input type="number"
+                   name="sepal_width"
+                   step="any"
+                   min="0.01"
+                   required>
+
+            <label>Petal Length (cm)</label>
+            <input type="number"
+                   name="petal_length"
+                   step="any"
+                   min="0.01"
+                   required>
+
+            <label>Petal Width (cm)</label>
+            <input type="number"
+                   name="petal_width"
+                   step="any"
+                   min="0.01"
+                   required>
+
+            <button type="submit">Predict Species</button>
+
+        </form>
+
+        {% if prediction %}
+        <div class="result">
+            <h2>Predicted Species</h2>
+            <p>{{ prediction }}</p>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error">
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
